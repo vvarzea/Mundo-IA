@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mundo da Tecnologia e IA</title>
+
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#121a33;
+      --card2:#0f1730;
+      --text:#e8ecff;
+      --muted:#aab2d6;
+      --ok:#2ee59d;
+      --warn:#ffd166;
+      --bad:#ff4d6d;
+      --accent:#7c5cff;
+      --line:rgba(255,255,255,.10);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 800px at 10% 10%, rgba(124,92,255,.25), transparent 50%),
+        radial-gradient(1000px 700px at 90% 20%, rgba(46,229,157,.18), transparent 55%),
+        radial-gradient(1200px 900px at 50% 100%, rgba(255,77,109,.10), transparent 60%),
+        var(--bg);
+      min-height:100vh;
+      display:flex;
+      align-items:stretch;
+      justify-content:center;
+    }
+    .app{
+      width:min(1100px, 100%);
+      padding:16px;
+      display:grid;
+      grid-template-columns: 360px 1fr;
+      gap:16px;
+    }
+    @media (max-width: 900px){ .app{grid-template-columns:1fr} }
+
+    .panel{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), transparent 55%),
+                  var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .panel .hd{
+      padding:14px 14px 12px;
+      border-bottom:1px solid var(--line);
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .brand{ display:flex; gap:10px; align-items:center; }
+    .logo{
+      width:40px;height:40px;border-radius:14px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.25), transparent 55%),
+        linear-gradient(135deg, rgba(124,92,255,.95), rgba(46,229,157,.8));
+      display:grid; place-items:center;
+      font-weight:900;
+      letter-spacing:.5px;
+      box-shadow:0 10px 20px rgba(124,92,255,.18);
+    }
+    .title{line-height:1.05}
+    .title b{display:block; font-size:14px}
+    .title span{font-size:12px;color:var(--muted)}
+    .pill{
+      font-family:var(--mono);
+      font-size:11px;
+      padding:6px 8px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      color:var(--muted);
+      white-space:nowrap;
+    }
+
+    .stats{
+      padding:12px 14px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+    .stat{
+      background: rgba(255,255,255,.04);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:10px;
+    }
+    .stat .k{font-size:11px;color:var(--muted)}
+    .stat .v{
+      margin-top:6px;
+      font-family:var(--mono);
+      font-size:16px;
+      font-weight:700;
+    }
+    .bar{
+      height:10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.06);
+      overflow:hidden;
+      border:1px solid var(--line);
+      margin-top:10px;
+    }
+    .bar > i{
+      display:block;height:100%;
+      width:0%;
+      background: linear-gradient(90deg, rgba(124,92,255,.95), rgba(46,229,157,.9));
+      border-radius:999px;
+      transition:width .35s ease;
+    }
+
+    /* VanBerto */
+    .vbWrap{
+      padding:12px 14px 0;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+    .vb-robot{
+      width:180px;
+      height:auto;
+      margin:0 auto;
+      animation: vbFloat 3s ease-in-out infinite;
+      transition: filter .25s ease;
+      filter: drop-shadow(0 0 14px rgba(125, 211, 252, .55));
+    }
+    @keyframes vbFloat{
+      0%,100% { transform: translateY(0); }
+      50%     { transform: translateY(-8px); }
+    }
+    .vb-happy{ filter: drop-shadow(0 0 16px rgba(46,229,157,.85)); }
+    .vb-sad{   filter: drop-shadow(0 0 16px rgba(255,77,109,.85)); }
+    .vb-win{   filter: drop-shadow(0 0 18px rgba(255,209,102,.95)); }
+
+    .menu{
+      padding:12px 14px 14px;
+      display:grid;
+      gap:10px;
+    }
+    .btn{
+      width:100%;
+      text-align:left;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      border-radius:16px;
+      padding:12px 12px;
+      cursor:pointer;
+      transition: transform .05s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn:hover{background: rgba(255,255,255,.06)}
+    .btn:active{transform: translateY(1px)}
+    .btn[disabled]{opacity:.45; cursor:not-allowed}
+    .btn .h{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      font-weight:700;
+    }
+    .btn .d{
+      margin-top:6px;
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.35;
+    }
+    .tag{
+      font-family:var(--mono);
+      font-size:11px;
+      padding:4px 8px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color:var(--muted);
+    }
+
+    .main{
+      padding:0;
+      display:flex;
+      flex-direction:column;
+      min-height: 560px;
+    }
+    .main .top{
+      padding:14px 16px 12px;
+      border-bottom:1px solid var(--line);
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .screenTitle{
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+    }
+    .screenTitle b{font-size:15px}
+    .screenTitle .subp{font-size:12px;color:var(--muted)}
+    .actions{display:flex; gap:10px; flex-wrap:wrap}
+    .chip{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color:var(--muted);
+      border-radius:999px;
+      padding:7px 10px;
+      font-size:12px;
+      font-family:var(--mono);
+    }
+
+    .content{
+      padding:16px;
+      display:grid;
+      gap:14px;
+      align-content:start;
+      flex:1;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.05), transparent 65%),
+                  rgba(255,255,255,.03);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:14px;
+    }
+    .q{
+      font-family:var(--mono);
+      font-size:12px;
+      color:var(--muted);
+      margin-bottom:10px;
+    }
+    .big{
+      font-size:20px;
+      line-height:1.25;
+      font-weight:800;
+      letter-spacing:-.3px;
+    }
+    .hint{color:var(--muted); font-size:13px; line-height:1.45}
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .grid2{display:grid; grid-template-columns: 1fr 1fr; gap:12px}
+    @media (max-width: 900px){ .grid2{grid-template-columns:1fr} }
+
+    .choice{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin-top:10px;
+    }
+    .choice button{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      border-radius:16px;
+      padding:12px 12px;
+      cursor:pointer;
+      transition: background .2s ease, transform .05s ease, border-color .2s ease;
+      font-size:14px;
+      text-align:left;
+    }
+    .choice button:hover{background: rgba(255,255,255,.06)}
+    .choice button:active{transform: translateY(1px)}
+    .choice button[disabled]{opacity:.55; cursor:not-allowed}
+
+    .toast{
+      border-radius:16px;
+      padding:10px 12px;
+      border:1px dashed var(--line);
+      background: rgba(255,255,255,.03);
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.35;
+      margin-top:10px;
+    }
+    .toast.ok{border-color: rgba(46,229,157,.35); color: rgba(232,236,255,.95)}
+    .toast.bad{border-color: rgba(255,77,109,.35); color: rgba(232,236,255,.95)}
+    .toast.warn{border-color: rgba(255,209,102,.35); color: rgba(232,236,255,.95)}
+
+    .hr{height:1px;background:var(--line);margin:8px 0}
+
+    .small{font-size:12px; color:var(--muted)}
+    .mono{font-family:var(--mono)}
+    .link{color:rgba(124,92,255,.95); cursor:pointer; text-decoration:none;}
+    .link:hover{text-decoration:underline}
+
+    .progress{
+      height:10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.06);
+      overflow:hidden;
+      border:1px solid var(--line);
+    }
+    .progress > i{
+      display:block;height:100%;
+      width:0%;
+      background: linear-gradient(90deg, rgba(124,92,255,.95), rgba(46,229,157,.9));
+      border-radius:999px;
+      transition:width .35s ease;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      font-family:var(--mono);
+      font-size:12px;
+      color:var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <!-- LEFT -->
+    <aside class="panel">
+      <div class="hd">
+        <div class="brand">
+          <div class="logo">IA</div>
+          <div class="title">
+            <b>Mundo da Tecnologia</b>
+            <span>Professora: Vanda Várzea</span>
+          </div>
+        </div>
+        <div class="pill" id="soundPill">Som: OFF</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="k">Nível</div>
+          <div class="v" id="lvl">1</div>
+        </div>
+        <div class="stat">
+          <div class="k">XP</div>
+          <div class="v" id="xp">0</div>
+        </div>
+        <div class="stat">
+          <div class="k">Streak</div>
+          <div class="v" id="streak">0</div>
+        </div>
+        <div class="stat">
+          <div class="k">Medalhas</div>
+          <div class="v" id="medals">0</div>
+        </div>
+
+        <div class="stat" style="grid-column:1/-1">
+          <div class="k">Progresso do nível</div>
+          <div class="bar"><i id="bar"></i></div>
+          <div class="small" id="next">Próximo nível: 120 XP</div>
+        </div>
+      </div>
+
+      <!-- VanBerto (IGUAL AO TEU SVG) -->
+      <div class="vbWrap">
+        <svg class="vb-robot" id="vanberto" viewBox="0 0 80 80" aria-label="VanBerto">
+          <defs>
+            <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e5f2ff"/>
+              <stop offset="100%" stop-color="#bfdbfe"/>
+            </linearGradient>
+            <linearGradient id="visorGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#22d3ee"/>
+              <stop offset="100%" stop-color="#38bdf8"/>
+            </linearGradient>
+          </defs>
+
+          <circle cx="40" cy="40" r="34" fill="rgba(147,197,253,0.35)"/>
+          <rect x="18" y="30" width="44" height="32" rx="14" fill="url(#bodyGrad)"/>
+          <circle cx="40" cy="46" r="7" fill="#9ca3af"/>
+
+          <rect x="22" y="10" width="36" height="26" rx="13" fill="url(#bodyGrad)"/>
+          <rect x="26" y="15" width="28" height="16" rx="8" fill="url(#visorGrad)"/>
+
+          <circle cx="33" cy="23" r="2.5" fill="#0f172a"/>
+          <circle cx="47" cy="23" r="2.5" fill="#0f172a"/>
+
+          <line x1="40" y1="10" x2="40" y2="4" stroke="#38bdf8" stroke-width="2"/>
+          <circle cx="40" cy="3" r="2.5" fill="#38bdf8"/>
+
+          <rect x="12" y="34" width="6" height="20" rx="3" fill="#e5e7eb"/>
+          <rect x="62" y="34" width="6" height="20" rx="3" fill="#e5e7eb"/>
+
+          <rect x="22" y="58" width="12" height="8" rx="3" fill="#1f2937"/>
+          <rect x="46" y="58" width="12" height="8" rx="3" fill="#1f2937"/>
+        </svg>
+      </div>
+
+      <div class="menu" id="menu">
+        <button class="btn" data-screen="home">
+          <div class="h">🗺️ Mapa do Mundo <span class="tag">menu</span></div>
+          <div class="d">Escolhe uma missão, ganha XP e tenta medalha de Ouro.</div>
+        </button>
+
+        <button class="btn" data-screen="detector">
+          <div class="h">🕵️ Detector de IA <span class="tag">quiz</span></div>
+          <div class="d">IA vs Software vs Mito.</div>
+        </button>
+
+        <button class="btn" data-screen="trainer">
+          <div class="h">🧠 Treina o Modelo <span class="tag">dados</span></div>
+          <div class="d">Classifica exemplos e aprende com “confiança”.</div>
+        </button>
+
+        <button class="btn" data-screen="phishing">
+          <div class="h">🧪 Phishing Lab <span class="tag">segurança</span></div>
+          <div class="d">Decisões com consequência.</div>
+        </button>
+
+        <button class="btn" data-screen="deepfakes">
+          <div class="h">🤥 Deepfakes & Desinformação <span class="tag">media</span></div>
+          <div class="d">Verifica antes de acreditar e partilhar.</div>
+        </button>
+
+        <button class="btn" data-screen="bias">
+          <div class="h">⚖️ Viés nos Dados <span class="tag">ética</span></div>
+          <div class="d">Se os dados são injustos, a IA também será.</div>
+        </button>
+
+        <button class="btn" data-screen="prompts">
+          <div class="h">✍️ IA Generativa & Prompts <span class="tag">prompt</span></div>
+          <div class="d">Perguntas melhores, respostas melhores.</div>
+        </button>
+
+        <button class="btn" data-screen="privacy">
+          <div class="h">🔐 Privacidade Avançada <span class="tag">privacidade</span></div>
+          <div class="d">Permissões, dados e escolhas.</div>
+        </button>
+
+        <button class="btn" data-screen="boss">
+          <div class="h">👑 Boss Final <span class="tag">final</span></div>
+          <div class="d">Mistura de tudo com medalha especial.</div>
+        </button>
+
+        <button class="btn" data-screen="medals">
+          <div class="h">🏅 Medalhas <span class="tag">meta</span></div>
+          <div class="d">Vê as tuas medalhas por missão.</div>
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT -->
+    <main class="panel main">
+      <div class="top">
+        <div class="screenTitle">
+          <b id="screenName">Mapa do Mundo</b>
+          <div class="subp">Professora: <strong>Vanda Várzea</strong></div>
+          <span id="screenSub" class="subp">Escolhe uma missão e começa.</span>
+        </div>
+        <div class="actions">
+          <div class="chip">Modo: <span class="mono">Sem pressa</span></div>
+          <div class="chip">Bónus: <span class="mono">1.ª tentativa</span></div>
+          <div class="chip"><a class="link" id="toggleSoundLink">som</a></div>
+          <div class="chip"><a class="link" id="resetLink">reset</a></div>
+        </div>
+      </div>
+
+      <div class="content" id="content"></div>
+    </main>
+  </div>
+
+  <script src="./missions.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>
